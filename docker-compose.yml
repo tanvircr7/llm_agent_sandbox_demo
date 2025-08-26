@@ -1,0 +1,16 @@
+# docker-compose.yml
+services:
+  demo:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      # Choose provider: openai | gemini
+      - PROVIDER=openai
+      # Optionally override model id:
+      # - MODEL_ID=gpt-4o-mini
+      # API keys (supply via host env or .env file)
+      - OPENAI_API_KEY
+      - GEMINI_API_KEY
+    # If you prefer .env file, uncomment next line and create one next to compose file:
+    env_file: [.env]
